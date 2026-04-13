@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light dark;
+  font-family: "SF Pro Display", "PingFang SC", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 214, 221, 0.42), transparent 30%),
+    radial-gradient(circle at top right, rgba(185, 225, 255, 0.34), transparent 30%),
+    linear-gradient(180deg, #fffdf7 0%, #f7efe4 100%);
+  color: #3c3431;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.panel-shell {
+  display: grid;
+  gap: 14px;
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.panel-card {
+  border: 1.5px solid rgba(60, 52, 49, 0.12);
+  border-radius: 22px;
+  background: rgba(255, 252, 246, 0.86);
+  padding: 16px;
+  box-shadow: 0 16px 40px rgba(179, 156, 134, 0.14);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bc826d;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.copy {
+  margin: 10px 0 0;
+  color: rgba(60, 52, 49, 0.72);
+  line-height: 1.5;
+}
+
+.status-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #bdb4ac;
+}
+
+.status-dot.live {
+  background: #f29ab2;
+  box-shadow: 0 0 0 8px rgba(242, 154, 178, 0.18);
+}
+
+.status-panel strong {
+  display: block;
+}
+
+.status-panel small {
+  color: rgba(60, 52, 49, 0.7);
+}
+
+.panel-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  color: rgba(60, 52, 49, 0.72);
+  font-size: 0.92rem;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+}
+
+button {
+  width: 100%;
+  border: 1px solid rgba(60, 52, 49, 0.12);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font: inherit;
+  background: rgba(255, 255, 255, 0.94);
+  color: #3c3431;
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recorda Control Panel</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <main class="panel-shell">
+      <section class="panel-card">
+        <p class="eyebrow">Resizable Panel</p>
+        <h1>Recorda 控制窗</h1>
+        <p class="copy">这个窗口可以通过系统窗口边缘缩放，用来承载录制状态与后续预览能力。</p>
+      </section>
+
+      <section class="panel-card status-panel">
+        <span class="status-dot" id="status-dot"></span>
+        <div>
+          <strong id="panel-status">idle</strong>
+          <small id="panel-hint">等待录制开始。</small>
+          <div class="panel-meta">
+            <span id="panel-timer">00:00</span>
+            <span id="panel-annotation">标注关闭</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card actions">
+        <button id="overlay-toggle" type="button">切换页内浮层</button>
+        <button id="pause-recording" type="button">暂停录制</button>
+        <button id="resume-recording" type="button">继续录制</button>
+        <button id="undo-annotation" type="button">撤销标注</button>
+        <button id="annotation-toggle" type="button">开启标注</button>
+        <button id="annotation-clear" type="button">清空标注</button>
+        <button id="stop-recording" type="button">停止录制</button>
+      </section>
+    </main>
+
+    <script type="module" src="panel.js"></script>
+  </body>
+  </html>

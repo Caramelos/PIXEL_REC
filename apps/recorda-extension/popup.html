@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recorda</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <section id="signed-out-view" class="auth-shell">
+        <section class="hero hero--signed-out">
+          <div class="hero-brand">
+            <p class="eyebrow">Recorda</p>
+            <span class="hero-badge">Chrome Recorder</span>
+          </div>
+          <h1>像 Loom 一样，先进入工作区，再开始录制。</h1>
+          <p class="copy">
+            登录后统一查看录制入口、speaker 画面、摄像头效果、声音设置和最近状态。
+          </p>
+          <div class="hero-preview">
+            <div class="preview-window">
+              <div class="preview-window__top">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="preview-window__body">
+                <div class="preview-window__sidebar">
+                  <div class="preview-pill preview-pill--active">Home</div>
+                  <div class="preview-pill">Library</div>
+                  <div class="preview-pill">Team</div>
+                </div>
+                <div class="preview-window__content">
+                  <div class="preview-card preview-card--hero"></div>
+                  <div class="preview-card-grid">
+                    <div class="preview-card"></div>
+                    <div class="preview-card"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="auth-card">
+          <div class="section-heading">
+            <p class="status-label">登录</p>
+            <strong>进入你的 Recorda Workspace</strong>
+          </div>
+
+          <div class="auth-actions">
+            <button id="login-google" class="auth-button auth-button--google" type="button">
+              <span class="auth-button__logo">G</span>
+              Continue with Google
+            </button>
+            <button id="login-slack" class="auth-button" type="button">
+              <span class="auth-button__logo">S</span>
+              Continue with Slack
+            </button>
+            <button id="login-apple" class="auth-button" type="button">
+              <span class="auth-button__logo">A</span>
+              Continue with Apple
+            </button>
+          </div>
+
+          <div class="auth-divider">
+            <span>or use email</span>
+          </div>
+
+          <label class="field">
+            <span>Email</span>
+            <input id="login-email" type="email" placeholder="name@company.com" />
+          </label>
+          <button id="login-email-submit" class="primary" type="button">Continue with Email</button>
+
+          <div class="auth-footnote">
+            <span class="status-dot"></span>
+            当前先走本地 workspace 登录，用来完整验证 Loom 式体验和录制链路。
+          </div>
+        </section>
+      </section>
+
+      <section id="signed-in-view" class="workspace-shell" hidden>
+        <section class="workspace-header">
+          <div class="workspace-header__main">
+            <p class="eyebrow">Workspace</p>
+            <h1>Good afternoon, start recording</h1>
+            <p class="copy">
+              像 Loom 的主页一样，先给你一个清楚的起点，再进入录制细节。
+            </p>
+          </div>
+          <div class="account-card">
+            <div class="account-card__avatar" id="account-avatar">R</div>
+            <div class="account-card__meta">
+              <strong id="account-email">demo@recorda.app</strong>
+              <small id="account-provider">Signed in with Email</small>
+            </div>
+            <button id="logout-button" class="ghost-button" type="button">退出</button>
+          </div>
+        </section>
+
+        <section class="dashboard-card">
+          <div class="dashboard-grid">
+            <div class="dashboard-tile">
+              <span class="tile-label">Capture</span>
+              <strong id="summary-capture">屏幕 / 窗口</strong>
+            </div>
+            <div class="dashboard-tile">
+              <span class="tile-label">Speaker</span>
+              <strong id="summary-camera">未启用</strong>
+            </div>
+            <div class="dashboard-tile">
+              <span class="tile-label">Voice</span>
+              <strong id="summary-voice">原声模式</strong>
+            </div>
+            <div class="dashboard-tile">
+              <span class="tile-label">Prompter</span>
+              <strong id="summary-prompt">关闭</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="workspace-main">
+            <section class="status module-panel">
+              <div class="section-heading">
+                <p class="status-label">Quick Capture</p>
+                <strong>选择录制类型</strong>
+              </div>
+              <div class="capture-cards">
+                <button class="capture-card active" data-capture-kind="desktop" type="button">
+                  <span class="capture-card__title">屏幕 / 窗口</span>
+                  <span class="capture-card__copy">适合演示产品、桌面和多窗口工作流</span>
+                </button>
+                <button class="capture-card" data-capture-kind="tab" type="button">
+                  <span class="capture-card__title">当前标签页</span>
+                  <span class="capture-card__copy">适合浏览器内演示和录网页内容</span>
+                </button>
+                <button class="capture-card" data-capture-kind="camera-only" type="button">
+                  <span class="capture-card__title">仅 speaker 画面</span>
+                  <span class="capture-card__copy">聚焦自己的人像和背景风格</span>
+                </button>
+                <button class="capture-card" data-capture-kind="audio-only" type="button">
+                  <span class="capture-card__title">仅音频</span>
+                  <span class="capture-card__copy">适合语音说明、播客和快速口播</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="status module-panel">
+              <div class="section-heading">
+                <p class="status-label">Ready To Record</p>
+                <strong>录制前检查</strong>
+              </div>
+              <div class="preset-grid">
+                <label class="field">
+                  <span>录制来源</span>
+                  <select id="mode">
+                    <option value="tab">当前标签页</option>
+                    <option value="desktop">桌面 / 窗口</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>倒计时</span>
+                  <select id="countdown">
+                    <option value="0">0s</option>
+                    <option value="3" selected>3s</option>
+                    <option value="5">5s</option>
+                  </select>
+                </label>
+
+                <label class="toggle">
+                  <input id="include-audio" type="checkbox" checked />
+                  <span>录制系统音频</span>
+                </label>
+
+                <label class="toggle">
+                  <input id="include-mic" type="checkbox" checked />
+                  <span>混入麦克风</span>
+                </label>
+              </div>
+
+              <div class="primary-actions">
+                <button id="start-button" class="primary" type="button">开始录制</button>
+                <button id="panel-button" type="button">打开控制窗</button>
+              </div>
+
+              <div class="recording-actions">
+                <button id="pause-button" type="button">暂停录制</button>
+                <button id="resume-button" type="button">继续录制</button>
+                <button id="stop-button" class="danger-button" type="button">停止录制</button>
+              </div>
+            </section>
+
+            <section class="status status-card">
+              <div class="section-heading">
+                <p class="status-label">Session Status</p>
+                <strong id="status-text">idle</strong>
+              </div>
+              <small id="status-hint">还没有开始录制。</small>
+              <div class="status-meta">
+                <span id="timer-text">00:00</span>
+                <span id="annotation-state">标注关闭</span>
+              </div>
+            </section>
+          </section>
+
+          <aside class="workspace-sidebar">
+            <section class="status module-panel">
+              <div class="section-heading">
+                <p class="status-label">Speaker Camera</p>
+                <strong>真人圆形画面</strong>
+              </div>
+              <div class="module-grid">
+                <label class="toggle">
+                  <input id="camera-enabled" type="checkbox" />
+                  <span>录入 speaker 人像</span>
+                </label>
+                <label class="field">
+                  <span>画面大小</span>
+                  <input id="camera-size" type="range" min="18" max="52" value="32" />
+                </label>
+                <label class="field">
+                  <span>位置</span>
+                  <select id="camera-position">
+                    <option value="left-top">左上</option>
+                    <option value="right-top">右上</option>
+                    <option value="left-bottom">左下</option>
+                    <option value="right-bottom" selected>右下</option>
+                    <option value="center">居中</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>动漫背景</span>
+                  <select id="camera-background">
+                    <option value="soft-cream" selected>奶油动漫</option>
+                    <option value="sky-pastel">天空粉蓝</option>
+                    <option value="cyber-grid">赛博网格</option>
+                    <option value="line-art">线稿背景</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>配饰</span>
+                  <select id="camera-accessory">
+                    <option value="none" selected>无</option>
+                    <option value="glasses">眼镜</option>
+                    <option value="star">星星贴纸</option>
+                    <option value="headset">耳机</option>
+                  </select>
+                </label>
+                <label class="toggle">
+                  <input id="camera-mirrored" type="checkbox" checked />
+                  <span>镜像画面</span>
+                </label>
+              </div>
+            </section>
+
+            <section class="status module-panel">
+              <div class="section-heading">
+                <p class="status-label">Voice</p>
+                <strong>声音处理</strong>
+              </div>
+              <div class="module-grid">
+                <label class="field">
+                  <span>模式</span>
+                  <select id="voice-mode">
+                    <option value="original" selected>原声模式</option>
+                    <option value="styled">风格化变声</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>音色</span>
+                  <select id="voice-preset">
+                    <option value="loli">萝莉音</option>
+                    <option value="boy">少年音</option>
+                    <option value="mature-female">御姐音</option>
+                    <option value="warm-male" selected>温和男声</option>
+                    <option value="robot">机械音</option>
+                    <option value="cute-cartoon">卡通可爱音</option>
+                    <option value="radio">电台混响</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>强度</span>
+                  <input id="voice-strength" type="range" min="0" max="100" value="48" />
+                </label>
+                <div class="toggle-stack">
+                  <label class="toggle">
+                    <input id="voice-denoise" type="checkbox" checked />
+                    <span>AI 降噪</span>
+                  </label>
+                  <label class="toggle">
+                    <input id="voice-deess" type="checkbox" checked />
+                    <span>齿音弱化</span>
+                  </label>
+                  <label class="toggle">
+                    <input id="voice-autolevel" type="checkbox" checked />
+                    <span>自动均衡</span>
+                  </label>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="workspace-grid workspace-grid--secondary">
+          <section class="workspace-main">
+            <section class="status module-panel">
+              <div class="section-heading">
+                <p class="status-label">Annotation</p>
+                <strong>录制中标注</strong>
+              </div>
+              <div class="toolbar-actions">
+                <button id="annotation-button" type="button">开启标注</button>
+                <button id="undo-annotation-button" type="button">撤销标注</button>
+                <button id="clear-annotation-button" type="button">清空标注</button>
+              </div>
+              <div class="tool-grid">
+                <button class="tool-button active" data-tool="pen" type="button">画笔</button>
+                <button class="tool-button" data-tool="highlighter" type="button">荧光笔</button>
+                <button class="tool-button" data-tool="rectangle" type="button">矩形</button>
+                <button class="tool-button" data-tool="arrow" type="button">箭头</button>
+              </div>
+            </section>
+
+            <section class="status module-panel">
+              <div class="section-heading">
+                <p class="status-label">Prompter</p>
+                <strong>本地提词器</strong>
+              </div>
+              <div class="module-grid">
+                <label class="toggle">
+                  <input id="prompt-visible" type="checkbox" />
+                  <span>显示提词器</span>
+                </label>
+                <label class="field">
+                  <span>位置</span>
+                  <select id="prompt-position">
+                    <option value="left">左侧</option>
+                    <option value="right" selected>右侧</option>
+                    <option value="top">顶部</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>字体大小</span>
+                  <input id="prompt-font-size" type="range" min="12" max="36" value="18" />
+                </label>
+                <label class="field">
+                  <span>透明度</span>
+                  <input id="prompt-opacity" type="range" min="10" max="100" value="92" />
+                </label>
+                <label class="toggle">
+                  <input id="prompt-auto-scroll" type="checkbox" />
+                  <span>自动滚动</span>
+                </label>
+                <label class="field">
+                  <span>提词内容</span>
+                  <textarea id="prompt-text" rows="4">Welcome to Recorda.
+Use this local prompter for smoother narration.</textarea>
+                </label>
+              </div>
+            </section>
+          </section>
+
+          <aside class="workspace-sidebar">
+            <section class="status module-panel">
+              <div class="section-heading">
+                <p class="status-label">Face Styling</p>
+                <strong>面部风格参数</strong>
+              </div>
+              <div class="module-grid">
+                <label class="field">
+                  <span>风格</span>
+                  <select id="face-style">
+                    <option value="jp-anime">日系二次元</option>
+                    <option value="guoman">国漫风</option>
+                    <option value="q-cartoon">Q 版卡通</option>
+                    <option value="pixar-lite" selected>皮克斯轻拟人</option>
+                    <option value="line-art">简约线条风</option>
+                    <option value="cyber">赛博朋克风</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>强度</span>
+                  <input id="face-intensity" type="range" min="0" max="100" value="62" />
+                </label>
+                <label class="field">
+                  <span>位置</span>
+                  <select id="face-position">
+                    <option value="left">左侧</option>
+                    <option value="right" selected>右侧</option>
+                    <option value="bottom">底部</option>
+                    <option value="fullscreen">全屏</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>融合比例</span>
+                  <input id="face-blend" type="range" min="50" max="80" value="70" />
+                </label>
+              </div>
+            </section>
+
+            <section class="status module-panel">
+              <div class="section-heading">
+                <p class="status-label">System</p>
+                <strong>系统与调试</strong>
+              </div>
+              <div class="system-grid">
+                <div class="system-chip" id="status-capture">录屏引擎: 待机</div>
+                <div class="system-chip" id="status-face">面部引擎: 轻量模式</div>
+                <div class="system-chip" id="status-voice">变声引擎: 就绪</div>
+                <div class="system-chip" id="status-resource">资源占用: 正常</div>
+              </div>
+              <div class="logs-panel">
+                <p class="status-label">诊断日志</p>
+                <div id="logs-list" class="logs-list">
+                  <div class="log-line">等待操作。</div>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

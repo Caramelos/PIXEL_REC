@@ -1,0 +1,225 @@
+#recorda-overlay-root {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  display: none;
+}
+
+#recorda-overlay-root.visible {
+  display: block;
+}
+
+.recorda-overlay {
+  width: 320px;
+  min-width: 240px;
+  min-height: 140px;
+  resize: both;
+  overflow: auto;
+  border-radius: 22px;
+  border: 1.5px solid rgba(60, 52, 49, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(255, 214, 221, 0.5), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(185, 225, 255, 0.45), transparent 28%),
+    rgba(255, 252, 246, 0.95);
+  color: #3f3431;
+  box-shadow: 0 20px 60px rgba(179, 156, 134, 0.22);
+  backdrop-filter: blur(18px);
+}
+
+.recorda-overlay__drag {
+  cursor: move;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(60, 52, 49, 0.08);
+  font: 600 14px/1.4 "SF Pro Display", "PingFang SC", sans-serif;
+}
+
+.recorda-overlay__body {
+  padding: 14px;
+  font: 400 13px/1.6 "SF Pro Display", "PingFang SC", sans-serif;
+}
+
+.recorda-overlay__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.recorda-overlay__button {
+  border: 1px solid rgba(60, 52, 49, 0.1);
+  border-radius: 999px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.84);
+  color: inherit;
+  font: inherit;
+}
+
+.recorda-overlay__pill {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(242, 154, 178, 0.18);
+  color: #a5536a;
+}
+
+#recorda-annotation-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  display: none;
+  pointer-events: none;
+}
+
+#recorda-annotation-layer.active {
+  display: block;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+#recorda-prompt-root {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 2147483645;
+  display: none;
+  width: min(320px, 32vw);
+  max-height: 62vh;
+  overflow: auto;
+  border-radius: 22px;
+  border: 1.5px solid rgba(60, 52, 49, 0.12);
+  background: rgba(255, 252, 246, 0.9);
+  box-shadow: 0 20px 60px rgba(179, 156, 134, 0.22);
+  padding: 16px;
+  color: #3f3431;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+#recorda-camera-root {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483644;
+  display: none;
+  width: 180px;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 40px rgba(116, 93, 72, 0.24);
+  background: linear-gradient(135deg, #fff1d7 0%, #ffdce3 50%, #d9f0ff 100%);
+  cursor: move;
+}
+
+#recorda-camera-root::after {
+  content: "Speaker";
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(42, 37, 35, 0.62);
+  color: white;
+  font: 600 11px/1 "SF Pro Display", "PingFang SC", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.recorda-camera__bg {
+  position: absolute;
+  inset: 0;
+}
+
+.recorda-camera__bg[data-theme="soft-cream"] {
+  background:
+    radial-gradient(circle at 28% 26%, rgba(255, 220, 228, 0.85), transparent 16%),
+    radial-gradient(circle at 72% 38%, rgba(201, 234, 255, 0.82), transparent 18%),
+    radial-gradient(circle at 42% 72%, rgba(255, 244, 184, 0.82), transparent 16%),
+    linear-gradient(180deg, #fff9ef 0%, #f8efdf 100%);
+}
+
+.recorda-camera__bg[data-theme="sky-pastel"] {
+  background: linear-gradient(180deg, #d8efff 0%, #fff1f6 100%);
+}
+
+.recorda-camera__bg[data-theme="cyber-grid"] {
+  background:
+    linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px),
+    linear-gradient(135deg, #8fd2ff 0%, #e2b7ff 100%);
+  background-size: 20px 20px, 20px 20px, cover;
+}
+
+.recorda-camera__bg[data-theme="line-art"] {
+  background:
+    repeating-linear-gradient(135deg, rgba(60, 52, 49, 0.08) 0 2px, transparent 2px 14px),
+    linear-gradient(180deg, #fffdf7 0%, #f6efe3 100%);
+}
+
+.recorda-camera__video {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  height: calc(100% - 24px);
+  object-fit: cover;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.2);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.46);
+}
+
+.recorda-camera__accessory {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.recorda-camera__accessory[data-accessory="glasses"]::before,
+.recorda-camera__accessory[data-accessory="glasses"]::after {
+  content: "";
+  position: absolute;
+  top: 38%;
+  width: 26%;
+  height: 18%;
+  border: 4px solid rgba(42, 37, 35, 0.78);
+  border-radius: 999px;
+}
+
+.recorda-camera__accessory[data-accessory="glasses"]::before {
+  left: 18%;
+}
+
+.recorda-camera__accessory[data-accessory="glasses"]::after {
+  right: 18%;
+}
+
+.recorda-camera__accessory[data-accessory="star"]::before {
+  content: "★";
+  position: absolute;
+  top: 16%;
+  right: 18%;
+  color: #ffd56f;
+  font-size: 28px;
+  text-shadow: 0 2px 10px rgba(255, 213, 111, 0.45);
+}
+
+.recorda-camera__accessory[data-accessory="headset"]::before {
+  content: "";
+  position: absolute;
+  inset: 16% 18%;
+  border-top: 6px solid rgba(42, 37, 35, 0.72);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-radius: 999px 999px 0 0;
+}
+
+.recorda-camera__accessory[data-accessory="headset"]::after {
+  content: "";
+  position: absolute;
+  left: 48%;
+  top: 52%;
+  width: 8%;
+  height: 18%;
+  background: rgba(42, 37, 35, 0.72);
+  border-radius: 999px;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "recorda",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "pnpm --filter @recorda/desktop dev",
+    "dev:extension": "echo 'Load apps/recorda-extension in chrome://extensions as an unpacked extension.'",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "node ./scripts/lint.mjs"
+  }
+}

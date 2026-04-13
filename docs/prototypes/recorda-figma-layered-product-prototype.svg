@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1800" viewBox="0 0 2400 1800">
+  <defs>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="48%" stop-color="#fff7ee"/>
+      <stop offset="100%" stop-color="#f6eadf"/>
+    </linearGradient>
+    <linearGradient id="sundae" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffdce5"/>
+      <stop offset="52%" stop-color="#d7efff"/>
+      <stop offset="100%" stop-color="#fff1ae"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#332d2a"/>
+      <stop offset="100%" stop-color="#5d514b"/>
+    </linearGradient>
+    <filter id="shadow" x="-12%" y="-12%" width="124%" height="124%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#8f715f" flood-opacity="0.18"/>
+    </filter>
+    <style>
+      .bg { fill: url(#cream); }
+      .frame { fill: rgba(255,252,246,0.94); stroke: rgba(54,46,42,0.12); stroke-width: 2; filter: url(#shadow); }
+      .card { fill: rgba(255,255,255,0.76); stroke: rgba(54,46,42,0.10); stroke-width: 2; }
+      .cardActive { fill: url(#sundae); stroke: rgba(188,130,109,0.30); stroke-width: 2; }
+      .button { fill: #fffefa; stroke: rgba(54,46,42,0.15); stroke-width: 2; }
+      .buttonDark { fill: url(#ink); }
+      .chip { fill: #fff8ef; stroke: rgba(54,46,42,0.12); stroke-width: 2; }
+      .input { fill: #fffefa; stroke: rgba(54,46,42,0.16); stroke-width: 2; }
+      .accent { fill: url(#sundae); }
+      .label { font: 800 14px Avenir Next, SF Pro Display, PingFang SC, sans-serif; fill: #b67b68; letter-spacing: 3px; }
+      .title { font: 850 32px Avenir Next, SF Pro Display, PingFang SC, sans-serif; fill: #332d2a; letter-spacing: -1px; }
+      .subtitle { font: 560 17px Avenir Next, SF Pro Display, PingFang SC, sans-serif; fill: #74645d; }
+      .text { font: 720 18px Avenir Next, SF Pro Display, PingFang SC, sans-serif; fill: #332d2a; }
+      .muted { font: 560 14px Avenir Next, SF Pro Display, PingFang SC, sans-serif; fill: #74645d; }
+      .tiny { font: 760 12px Avenir Next, SF Pro Display, PingFang SC, sans-serif; fill: #8a766b; letter-spacing: 1.5px; }
+      .white { fill: #fffaf4; }
+    </style>
+  </defs>
+
+  <rect id="canvas-background" width="2400" height="1800" fill="#f6eadf"/>
+  <circle id="decor-pink-glow" cx="260" cy="120" r="280" fill="#ffd6df" opacity="0.54"/>
+  <circle id="decor-blue-glow" cx="2160" cy="160" r="360" fill="#cdeaff" opacity="0.52"/>
+  <circle id="decor-yellow-glow" cx="1220" cy="1740" r="420" fill="#fff0ae" opacity="0.52"/>
+
+  <g id="design-system-header">
+    <text x="80" y="80" class="label">RECORDA FIGMA LAYERED PROTOTYPE</text>
+    <text x="80" y="126" class="title">Chrome extension product flow</text>
+    <text x="80" y="158" class="subtitle">Figma-ready SVG with named groups: login, workspace, capture setup, speaker/voice, recording overlay, library/share.</text>
+  </g>
+
+  <g id="screen-01-sign-in" transform="translate(80 220)">
+    <rect id="sign-in-frame" width="680" height="680" rx="42" class="frame"/>
+    <text id="sign-in-label" x="42" y="62" class="label">SIGN IN</text>
+    <text id="sign-in-title" x="42" y="112" class="title">Recorda Workspace</text>
+    <text id="sign-in-subtitle" x="42" y="146" class="subtitle">Loom-style entry: login first, then recording workspace.</text>
+    <g id="sign-in-browser-preview" transform="translate(42 190)">
+      <rect width="596" height="230" rx="28" class="card"/>
+      <g id="browser-dots">
+        <circle cx="34" cy="34" r="7" fill="#ffd6df"/>
+        <circle cx="56" cy="34" r="7" fill="#fff0ae"/>
+        <circle cx="78" cy="34" r="7" fill="#cdeaff"/>
+      </g>
+      <line x1="0" y1="66" x2="596" y2="66" stroke="rgba(54,46,42,0.08)" stroke-width="2"/>
+      <rect id="browser-sidebar" x="24" y="90" width="140" height="112" rx="22" fill="#332d2a"/>
+      <text x="54" y="154" font-family="Avenir Next, PingFang SC, sans-serif" font-size="20" font-weight="800" fill="#fffaf4">Home</text>
+      <rect id="browser-hero-card" x="190" y="90" width="350" height="48" rx="22" class="accent"/>
+      <rect id="browser-thumb-one" x="190" y="158" width="160" height="44" rx="20" fill="#d7efff"/>
+      <rect id="browser-thumb-two" x="380" y="158" width="160" height="44" rx="20" fill="#fff1ae"/>
+    </g>
+    <g id="sign-in-buttons" transform="translate(42 462)">
+      <rect id="google-button" width="596" height="58" rx="29" class="cardActive"/>
+      <circle cx="42" cy="29" r="17" fill="#332d2a"/>
+      <text x="36" y="37" font-family="Avenir Next, sans-serif" font-size="20" font-weight="900" fill="#fffaf4">G</text>
+      <text x="205" y="37" class="text">Continue with Google</text>
+      <rect id="email-button" y="78" width="596" height="58" rx="29" class="button"/>
+      <text x="220" y="115" class="text">Continue with Email</text>
+    </g>
+    <text id="local-auth-note" x="42" y="650" class="muted">Local auth demo now, real OAuth later.</text>
+  </g>
+
+  <g id="screen-02-workspace-home" transform="translate(860 220)">
+    <rect id="workspace-frame" width="680" height="680" rx="42" class="frame"/>
+    <text id="workspace-label" x="42" y="62" class="label">WORKSPACE</text>
+    <text id="workspace-title" x="42" y="112" class="title">Good afternoon, start recording</text>
+    <text id="workspace-subtitle" x="42" y="146" class="subtitle">One home for capture, speaker, voice and prompter.</text>
+    <g id="account-row" transform="translate(42 184)">
+      <rect width="596" height="86" rx="28" class="card"/>
+      <circle id="account-avatar" cx="43" cy="43" r="28" fill="#332d2a"/>
+      <text x="34" y="54" font-family="Avenir Next, sans-serif" font-size="28" font-weight="900" fill="#fffaf4">R</text>
+      <text x="88" y="38" class="text">demo@recorda.app</text>
+      <text x="88" y="62" class="muted">Signed in with Google</text>
+      <rect x="505" y="24" width="64" height="38" rx="19" class="button"/>
+      <text x="522" y="49" class="muted">退出</text>
+    </g>
+    <g id="workspace-metrics" transform="translate(42 302)">
+      <rect width="140" height="86" rx="22" class="card"/><text x="18" y="34" class="tiny">CAPTURE</text><text x="18" y="62" class="text">屏幕</text>
+      <rect x="152" width="140" height="86" rx="22" class="card"/><text x="170" y="34" class="tiny">SPEAKER</text><text x="170" y="62" class="text">开启</text>
+      <rect x="304" width="140" height="86" rx="22" class="card"/><text x="322" y="34" class="tiny">VOICE</text><text x="322" y="62" class="text">原声</text>
+      <rect x="456" width="140" height="86" rx="22" class="card"/><text x="474" y="34" class="tiny">PROMPT</text><text x="474" y="62" class="text">关闭</text>
+    </g>
+    <g id="quick-capture-cards" transform="translate(42 424)">
+      <rect id="screen-window-card" width="282" height="96" rx="26" class="cardActive"/>
+      <text x="24" y="38" class="text">屏幕 / 窗口</text><text x="24" y="66" class="muted">桌面、多窗口演示</text>
+      <rect id="tab-card" x="314" width="282" height="96" rx="26" class="card"/>
+      <text x="338" y="38" class="text">当前标签页</text><text x="338" y="66" class="muted">网页演示流程</text>
+      <rect id="camera-only-card" y="116" width="282" height="96" rx="26" class="card"/>
+      <text x="24" y="154" class="text">仅 speaker</text><text x="24" y="182" class="muted">人像 + 动漫背景</text>
+      <rect id="audio-only-card" x="314" y="116" width="282" height="96" rx="26" class="card"/>
+      <text x="338" y="154" class="text">仅音频</text><text x="338" y="182" class="muted">口播与讲解</text>
+    </g>
+    <g id="start-recording-button" transform="translate(42 612)">
+      <rect width="596" height="52" rx="26" class="buttonDark"/>
+      <text x="246" y="34" font-family="Avenir Next, PingFang SC, sans-serif" font-size="18" font-weight="850" fill="#fffaf4">开始录制</text>
+    </g>
+  </g>
+
+  <g id="screen-03-capture-setup" transform="translate(1640 220)">
+    <rect id="capture-setup-frame" width="680" height="680" rx="42" class="frame"/>
+    <text x="42" y="62" class="label">CAPTURE SETUP</text>
+    <text x="42" y="112" class="title">Ready to record</text>
+    <text x="42" y="146" class="subtitle">Mode, audio, mic, countdown and permission checks.</text>
+    <g id="capture-setting-fields" transform="translate(42 190)">
+      <rect width="286" height="82" rx="22" class="input"/><text x="22" y="32" class="tiny">SOURCE</text><text x="22" y="60" class="text">桌面 / 窗口</text>
+      <rect x="310" width="286" height="82" rx="22" class="input"/><text x="332" y="32" class="tiny">COUNTDOWN</text><text x="332" y="60" class="text">3 seconds</text>
+      <rect y="106" width="286" height="82" rx="22" class="input"/><text x="22" y="138" class="tiny">SYSTEM AUDIO</text><text x="22" y="166" class="text">Enabled</text>
+      <rect x="310" y="106" width="286" height="82" rx="22" class="input"/><text x="332" y="138" class="tiny">MICROPHONE</text><text x="332" y="166" class="text">Enabled</text>
+    </g>
+    <g id="permission-checks" transform="translate(42 426)">
+      <rect width="596" height="124" rx="28" class="card"/>
+      <text x="24" y="38" class="text">Permission checklist</text>
+      <circle cx="34" cy="74" r="8" fill="#74c98f"/><text x="56" y="80" class="muted">Screen capture picker ready</text>
+      <circle cx="310" cy="74" r="8" fill="#74c98f"/><text x="332" y="80" class="muted">Mic can request access</text>
+      <circle cx="34" cy="102" r="8" fill="#f0b46f"/><text x="56" y="108" class="muted">Camera asks on speaker toggle</text>
+    </g>
+    <g id="capture-actions" transform="translate(42 584)">
+      <rect width="286" height="56" rx="28" class="cardActive"/><text x="95" y="36" class="text">Start recording</text>
+      <rect x="310" width="286" height="56" rx="28" class="button"/><text x="408" y="36" class="text">Open panel</text>
+    </g>
+  </g>
+
+  <g id="screen-04-speaker-voice" transform="translate(80 1020)">
+    <rect id="speaker-voice-frame" width="680" height="680" rx="42" class="frame"/>
+    <text x="42" y="62" class="label">SPEAKER + VOICE</text>
+    <text x="42" y="112" class="title">Camera styling and voice controls</text>
+    <text x="42" y="146" class="subtitle">Speaker bubble, anime background, accessories and voice mode.</text>
+    <g id="speaker-preview" transform="translate(42 196)">
+      <rect width="596" height="210" rx="32" class="card"/>
+      <circle id="speaker-bubble" cx="145" cy="104" r="76" fill="url(#sundae)" stroke="#fffaf4" stroke-width="8"/>
+      <circle cx="145" cy="104" r="54" fill="#332d2a" opacity="0.22"/>
+      <rect id="glasses" x="104" y="82" width="82" height="24" rx="12" fill="none" stroke="#332d2a" stroke-width="8"/>
+      <line x1="142" y1="94" x2="148" y2="94" stroke="#332d2a" stroke-width="8"/>
+      <text x="256" y="72" class="text">Speaker bubble</text>
+      <text x="256" y="104" class="muted">Position: right bottom</text>
+      <text x="256" y="132" class="muted">Background: soft anime cream</text>
+      <text x="256" y="160" class="muted">Accessory: glasses</text>
+    </g>
+    <g id="voice-controls" transform="translate(42 450)">
+      <rect width="286" height="82" rx="22" class="input"/><text x="22" y="32" class="tiny">VOICE MODE</text><text x="22" y="60" class="text">Styled voice</text>
+      <rect x="310" width="286" height="82" rx="22" class="input"/><text x="332" y="32" class="tiny">PRESET</text><text x="332" y="60" class="text">Warm male</text>
+      <rect y="106" width="596" height="82" rx="22" class="input"/><text x="22" y="138" class="tiny">ENHANCEMENT</text><text x="22" y="166" class="text">Noise reduction · De-ess · Auto level</text>
+    </g>
+  </g>
+
+  <g id="screen-05-recording-overlay" transform="translate(860 1020)">
+    <rect id="recording-overlay-frame" width="680" height="680" rx="42" class="frame"/>
+    <text x="42" y="62" class="label">RECORDING</text>
+    <text x="42" y="112" class="title">In-page overlay and controls</text>
+    <text x="42" y="146" class="subtitle">Floating panel, annotation tools, speaker bubble and prompter.</text>
+    <g id="recording-page-preview" transform="translate(42 190)">
+      <rect width="596" height="360" rx="30" fill="#eef8ff" stroke="rgba(54,46,42,0.10)" stroke-width="2"/>
+      <rect x="34" y="42" width="528" height="42" rx="21" fill="#ffffff"/>
+      <rect x="34" y="112" width="260" height="26" rx="13" fill="#cdeaff"/>
+      <rect x="34" y="160" width="430" height="20" rx="10" fill="#d9ecf8"/>
+      <rect x="34" y="196" width="380" height="20" rx="10" fill="#d9ecf8"/>
+      <g id="floating-control-bar" transform="translate(124 266)">
+        <rect width="350" height="58" rx="29" fill="#332d2a"/>
+        <circle cx="38" cy="29" r="10" fill="#ff6d6d"/>
+        <text x="64" y="36" font-family="Avenir Next, PingFang SC, sans-serif" font-size="18" font-weight="800" fill="#fffaf4">00:12 Recording</text>
+        <text x="246" y="36" font-family="Avenir Next, PingFang SC, sans-serif" font-size="15" font-weight="800" fill="#fffaf4">Pause Stop</text>
+      </g>
+      <g id="speaker-bubble-overlay" transform="translate(460 220)">
+        <circle cx="54" cy="54" r="54" fill="url(#sundae)" stroke="#fffaf4" stroke-width="6"/>
+        <text x="26" y="120" class="tiny">SPEAKER</text>
+      </g>
+      <g id="annotation-mark" transform="translate(220 122)">
+        <path d="M 0 0 C 44 30, 84 38, 132 8" fill="none" stroke="#ef8ea5" stroke-width="10" stroke-linecap="round" opacity="0.78"/>
+      </g>
+    </g>
+    <g id="annotation-tool-row" transform="translate(42 584)">
+      <rect width="132" height="48" rx="24" class="cardActive"/><text x="47" y="31" class="muted">Pen</text>
+      <rect x="154" width="132" height="48" rx="24" class="button"/><text x="178" y="31" class="muted">Highlight</text>
+      <rect x="308" width="132" height="48" rx="24" class="button"/><text x="348" y="31" class="muted">Arrow</text>
+      <rect x="462" width="132" height="48" rx="24" class="button"/><text x="499" y="31" class="muted">Clear</text>
+    </g>
+  </g>
+
+  <g id="screen-06-library-share" transform="translate(1640 1020)">
+    <rect id="library-share-frame" width="680" height="680" rx="42" class="frame"/>
+    <text x="42" y="62" class="label">LIBRARY + SHARE</text>
+    <text x="42" y="112" class="title">After recording</text>
+    <text x="42" y="146" class="subtitle">Saved clips, quick preview, export and sharing settings.</text>
+    <g id="video-list" transform="translate(42 198)">
+      <rect width="596" height="98" rx="26" class="cardActive"/>
+      <rect x="22" y="20" width="92" height="58" rx="16" fill="#332d2a"/>
+      <text x="140" y="44" class="text">Product walkthrough</text><text x="140" y="72" class="muted">2:16 · screen + speaker · just now</text>
+      <rect y="118" width="596" height="98" rx="26" class="card"/>
+      <rect x="22" y="138" width="92" height="58" rx="16" fill="#d7efff"/>
+      <text x="140" y="162" class="text">Tutorial draft</text><text x="140" y="190" class="muted">4:28 · tab recording · yesterday</text>
+    </g>
+    <g id="share-panel" transform="translate(42 472)">
+      <rect width="596" height="154" rx="28" class="card"/>
+      <text x="24" y="42" class="text">Share settings</text>
+      <rect x="24" y="68" width="250" height="46" rx="23" class="input"/><text x="46" y="98" class="muted">Expires: 7 days</text>
+      <rect x="298" y="68" width="250" height="46" rx="23" class="input"/><text x="320" y="98" class="muted">Password: optional</text>
+      <rect x="24" y="124" width="524" height="1" fill="rgba(54,46,42,0.12)"/>
+      <text x="24" y="142" class="muted">Export: WebM now · MP4/GIF later</text>
+    </g>
+  </g>
+</svg>
