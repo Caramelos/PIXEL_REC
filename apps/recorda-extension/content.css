@@ -1,66 +1,891 @@
+:root {
+  --recorda-ink: #020617;
+  --recorda-panel: #0f172a;
+  --recorda-paper: #f8fafc;
+  --recorda-blue: #a3d9f8;
+  --recorda-cyan: #00f2ff;
+  --recorda-red: #ac2b00;
+  --recorda-green: #22c55e;
+  --recorda-muted: #94a3b8;
+  --recorda-font: "Press Start 2P", "Courier New", monospace;
+}
+
+#recorda-overlay-root,
+#recorda-overlay-root * {
+  box-sizing: border-box;
+}
+
 #recorda-overlay-root {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  inset: 0;
   z-index: 2147483647;
   display: none;
+  pointer-events: none;
+  color: var(--recorda-ink);
+  font-family: var(--recorda-font);
 }
 
 #recorda-overlay-root.visible {
   display: block;
 }
 
-.recorda-overlay {
-  width: 320px;
-  min-width: 240px;
-  min-height: 140px;
-  resize: both;
-  overflow: auto;
-  border-radius: 22px;
-  border: 1.5px solid rgba(60, 52, 49, 0.12);
-  background:
-    radial-gradient(circle at top left, rgba(255, 214, 221, 0.5), transparent 30%),
-    radial-gradient(circle at bottom right, rgba(185, 225, 255, 0.45), transparent 28%),
-    rgba(255, 252, 246, 0.95);
-  color: #3f3431;
-  box-shadow: 0 20px 60px rgba(179, 156, 134, 0.22);
-  backdrop-filter: blur(18px);
+.recorda-pixel-stage {
+  position: absolute;
+  inset: 96px 0 0;
+  pointer-events: none;
 }
 
-.recorda-overlay__drag {
-  cursor: move;
-  padding: 12px 14px;
-  border-bottom: 1px solid rgba(60, 52, 49, 0.08);
-  font: 600 14px/1.4 "SF Pro Display", "PingFang SC", sans-serif;
+.recorda-pixel-frame {
+  position: absolute;
+  inset: 48px;
+  border: 4px dashed rgba(2, 6, 23, 0.2);
 }
 
-.recorda-overlay__body {
-  padding: 14px;
-  font: 400 13px/1.6 "SF Pro Display", "PingFang SC", sans-serif;
+.recorda-corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-color: var(--recorda-ink);
+  border-style: solid;
 }
 
-.recorda-overlay__actions {
+.recorda-corner--tl {
+  left: 0;
+  top: 0;
+  border-width: 4px 0 0 4px;
+}
+
+.recorda-corner--tr {
+  right: 0;
+  top: 0;
+  border-width: 4px 4px 0 0;
+}
+
+.recorda-corner--bl {
+  left: 0;
+  bottom: 0;
+  border-width: 0 0 4px 4px;
+}
+
+.recorda-corner--br {
+  right: 0;
+  bottom: 0;
+  border-width: 0 4px 4px 0;
+}
+
+.recorda-rec-time,
+.recorda-top-brand,
+.recorda-left-toolbar,
+.recorda-loom-rail,
+.recorda-setup-card,
+.recorda-right-toolbar,
+.recorda-effects-panel,
+.recorda-bottom-status,
+.recorda-stop-button,
+.recorda-error-toast {
+  pointer-events: auto;
+}
+
+#recorda-overlay-root[data-phase="setup"] .recorda-pixel-frame,
+#recorda-overlay-root[data-phase="setup"] .recorda-top-brand,
+#recorda-overlay-root[data-phase="setup"] .recorda-left-toolbar,
+#recorda-overlay-root[data-phase="setup"] .recorda-right-toolbar,
+#recorda-overlay-root[data-phase="setup"] .recorda-stop-button,
+#recorda-overlay-root[data-phase="setup"] .recorda-bottom-status,
+#recorda-overlay-root[data-phase="setup"] .recorda-error-toast {
+  display: none;
+}
+
+#recorda-overlay-root[data-phase="recording"] .recorda-page-scrim,
+#recorda-overlay-root[data-phase="recording"] .recorda-loom-rail,
+#recorda-overlay-root[data-phase="recording"] .recorda-setup-card {
+  display: none;
+}
+
+.recorda-page-scrim {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.recorda-loom-rail {
+  position: fixed;
+  left: 24px;
+  top: 50%;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 12px;
+  align-items: center;
+  justify-items: center;
+  gap: 16px;
+  width: 56px;
+  padding: 12px 8px;
+  border: 4px solid var(--recorda-ink);
+  border-radius: 0;
+  background: #0b1220;
+  color: #e2e8f0;
+  box-shadow: 4px 4px 0 #000;
+  transform: translateY(-50%);
+  font-family: var(--recorda-font);
 }
 
-.recorda-overlay__button {
-  border: 1px solid rgba(60, 52, 49, 0.1);
-  border-radius: 999px;
-  padding: 8px 10px;
-  background: rgba(255, 255, 255, 0.84);
+.recorda-loom-rail button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: inherit;
-  font: inherit;
+  cursor: pointer;
+  font: 700 14px/1 var(--recorda-font);
 }
 
-.recorda-overlay__pill {
+.recorda-loom-rail button:first-child {
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 242, 255, 0.12);
+}
+
+.recorda-loom-rail button:first-child span {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--recorda-red);
+}
+
+.recorda-loom-rail strong {
+  color: var(--recorda-cyan);
+  font: 700 8px/1.5 var(--recorda-font);
+}
+
+.recorda-loom-rail i {
+  width: 34px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.recorda-setup-card {
+  position: fixed;
+  right: 40px;
+  top: 118px;
+  width: 304px;
+  padding: 16px;
+  border: 4px solid var(--recorda-ink);
+  border-radius: 0;
+  background:
+    linear-gradient(rgba(2, 6, 23, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 6, 23, 0.035) 1px, transparent 1px),
+    #f8fafc;
+  background-size: 16px 16px, 16px 16px, auto;
+  color: #020617;
+  box-shadow: 6px 6px 0 #000;
+  font-family: var(--recorda-font);
+}
+
+.recorda-setup-card header {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.recorda-setup-card header > button,
+.recorda-setup-tabs button,
+.recorda-setup-row,
+.recorda-setup-start,
+.recorda-setup-card footer button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.recorda-setup-card header > button {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--recorda-ink);
+  background: #fff;
+  color: #020617;
+  font-size: 20px;
+  line-height: 1;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.recorda-setup-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  height: 44px;
+  padding: 4px;
+  border: 3px solid var(--recorda-ink);
+  border-radius: 0;
+  background: #e2e8f0;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.recorda-setup-tabs button {
+  border-radius: 0;
+  background: transparent;
+  color: #020617;
+  font-size: 14px;
+}
+
+.recorda-setup-tabs .is-active {
+  background: #fff;
+  color: #2563eb;
+  box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px var(--recorda-cyan);
+}
+
+.recorda-setup-kicker {
+  margin: 0 0 12px;
+  color: var(--recorda-red);
+  font: 8px/1.6 var(--recorda-font);
+  letter-spacing: 0.18em;
+}
+
+.recorda-setup-row {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  padding: 0 14px;
+  border: 3px solid var(--recorda-ink);
+  border-radius: 0;
+  background: #c7f2ff;
+  color: #020617;
+  box-shadow: 3px 3px 0 #000;
+  text-align: left;
+}
+
+.recorda-setup-row strong {
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recorda-setup-row span {
+  font-size: 20px;
+}
+
+.recorda-setup-row b {
+  min-width: 34px;
+  padding: 7px 8px;
+  border: 2px solid var(--recorda-ink);
+  border-radius: 0;
+  background: var(--recorda-red);
+  color: #fff;
+  font-size: 8px;
+  text-align: center;
+}
+
+.recorda-toggle-row[data-enabled="true"] b {
+  background: #25865c;
+}
+
+.recorda-toggle-row.is-pulsing {
+  animation: recorda-pixel-pulse 220ms steps(2, end);
+}
+
+.recorda-setup-start {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 16px;
+  border: 4px solid var(--recorda-ink);
+  border-radius: 0;
+  background: #ff533c;
+  color: #fff;
+  box-shadow: 4px 4px 0 #000;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.recorda-setup-card small {
+  display: block;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 7px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.recorda-setup-card footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.recorda-setup-card footer button {
+  display: grid;
+  gap: 6px;
+  place-items: center;
+  min-height: 56px;
+  border: 3px solid var(--recorda-ink);
+  background: #fff;
+  color: #020617;
+  box-shadow: 3px 3px 0 #000;
+  font-size: 14px;
+}
+
+.recorda-setup-card footer span {
+  color: #64748b;
+  font-size: 6px;
+}
+
+.recorda-rec-time {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 7px 14px;
+  border: 2px solid var(--recorda-cyan);
+  background: var(--recorda-ink);
+  color: var(--recorda-cyan);
+  font: 10px/1.5 var(--recorda-font);
+}
+
+.recorda-top-brand {
+  position: fixed;
+  top: 112px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 266px;
+  padding: 12px 20px;
+  border: 4px solid var(--recorda-ink);
+  background: var(--recorda-panel);
+  color: #fff;
+  box-shadow: 4px 4px 0 #000;
+  transform: translateX(-50%);
+  cursor: move;
+}
+
+.recorda-top-brand strong {
+  font: 10px/1.5 var(--recorda-font);
+  letter-spacing: 1px;
+}
+
+.recorda-rec-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: #b31b25;
+}
+
+.recorda-signal {
+  display: flex;
+  gap: 4px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.recorda-signal i {
+  width: 6px;
+  height: 6px;
+  background: var(--recorda-cyan);
+}
+
+.recorda-signal .dim {
+  opacity: 0.2;
+}
+
+.recorda-left-toolbar,
+.recorda-right-toolbar {
+  position: fixed;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: 8px;
+  width: 48px;
+  padding: 8px;
+  border: 4px solid var(--recorda-ink);
+  background: #f1f5f9;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.recorda-left-toolbar {
+  top: 50%;
+  left: 24px;
+  transform: translateY(-50%);
+}
+
+.recorda-right-toolbar {
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%);
+}
+
+.recorda-left-toolbar button,
+.recorda-right-toolbar button,
+.recorda-effects-panel button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--recorda-font);
+  cursor: pointer;
+}
+
+.recorda-left-toolbar button,
+.recorda-right-toolbar button {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  color: var(--recorda-ink);
+  font-size: 16px;
+}
+
+.recorda-left-toolbar button {
+  border: 2px solid transparent;
+  color: var(--recorda-ink);
+}
+
+.recorda-left-toolbar button.is-active,
+.recorda-right-toolbar button.is-active {
+  border: 2px solid var(--recorda-ink);
+  background: var(--recorda-cyan);
+}
+
+#recorda-eraser-tool {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+#recorda-undo-tool,
+#recorda-clear-tool,
+#recorda-pen-tool,
+#recorda-eraser-tool {
+  color: var(--recorda-ink);
+}
+
+.recorda-left-toolbar span,
+.recorda-right-toolbar span {
+  width: 24px;
+  height: 4px;
+  background: rgba(2, 6, 23, 0.1);
+}
+
+.recorda-pen-panel {
+  position: absolute;
+  left: 58px;
+  top: 0;
+  display: grid;
+  gap: 10px;
+  width: 184px;
+  padding: 12px;
+  border: 4px solid var(--recorda-ink);
+  background:
+    linear-gradient(rgba(2, 6, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 6, 23, 0.04) 1px, transparent 1px),
+    #fff;
+  background-size: 12px 12px, 12px 12px, auto;
+  box-shadow: 4px 4px 0 #000;
+}
+
+.recorda-pen-panel[hidden] {
+  display: none;
+}
+
+.recorda-pen-panel strong,
+.recorda-pen-panel label {
+  color: #020617;
+  font: 8px/1.5 var(--recorda-font);
+}
+
+.recorda-pen-panel label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.recorda-pen-colors,
+.recorda-pen-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.recorda-pen-colors button,
+.recorda-pen-sizes button {
+  width: 42px;
+  height: 30px;
+  border: 3px solid #334155;
+  background: #f8fafc;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.recorda-pen-colors button {
+  background: var(--pen-color);
+}
+
+.recorda-pen-sizes button {
+  color: #020617;
+  font: 8px/1 var(--recorda-font);
+}
+
+.recorda-pen-colors .is-selected,
+.recorda-pen-sizes .is-selected {
+  border-color: var(--recorda-cyan);
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.recorda-stop-button {
+  position: fixed;
+  top: calc(50% + 116px);
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 4px solid #000;
+  border-radius: 0;
+  background: var(--recorda-red);
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+}
+
+.recorda-stop-button span {
+  width: 16px;
+  height: 16px;
+  background: #fff;
+}
+
+.recorda-effects-panel {
+  position: fixed;
+  top: 50%;
+  right: 96px;
+  width: 318px;
+  max-height: min(460px, calc(100vh - 140px));
+  display: flex;
+  flex-direction: column;
+  border: 4px solid var(--recorda-ink);
+  background: #fff;
+  box-shadow: 4px 4px 0 #000;
+  transform: translateY(-50%);
+  overflow: hidden;
+}
+
+#recorda-overlay-root[data-phase="setup"] .recorda-effects-panel {
+  top: 118px;
+  right: 372px;
+  transform: none;
+}
+
+.recorda-effects-panel[hidden],
+.recorda-panel-section[hidden] {
+  display: none;
+}
+
+.recorda-effects-panel header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 12px;
+  border-bottom: 4px solid var(--recorda-ink);
+  background: var(--recorda-blue);
+}
+
+.recorda-effects-panel header button {
+  width: auto;
+  border: 0;
+  background: transparent;
+  color: #2d2f2f;
+  font: 9px/1.5 var(--recorda-font);
+}
+
+.recorda-effects-panel header strong {
+  flex: 1;
+  text-align: center;
+  font: 9px/1.5 var(--recorda-font);
+}
+
+.recorda-panel-body {
+  flex: 1;
+  overflow: auto;
+}
+
+.recorda-panel-section {
+  display: grid;
+  gap: 17px;
+  padding: 16px;
+}
+
+.recorda-panel-section h3,
+.recorda-panel-section label {
+  margin: 0;
+  color: #2d2f2f;
+  font: 9px/1.55 var(--recorda-font);
+}
+
+.recorda-panel-section label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.recorda-panel-section b {
+  color: var(--recorda-red);
+  font-weight: 400;
+}
+
+.recorda-slider {
+  position: relative;
+  height: 8px;
+  border: 2px solid #2d2f2f;
+  background: #e2e8f0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.recorda-slider::before {
+  position: absolute;
+  inset: 2px auto 2px 0;
+  width: var(--recorda-slider-value, 72%);
+  content: "";
+  background: #9ab4bf;
+}
+
+.recorda-slider i {
+  position: absolute;
+  top: -6px;
+  width: 10px;
+  height: 16px;
+  border: 2px solid #2d2f2f;
+  background: #28617c;
+  box-shadow: 2px 2px 0 #000;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: left 120ms steps(3, end);
+}
+
+.recorda-slider.is-dragging i,
+.recorda-slider:focus-visible i {
+  background: var(--recorda-cyan);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.recorda-slider:focus-visible {
+  outline: 2px solid var(--recorda-cyan);
+  outline-offset: 4px;
+}
+
+.recorda-slider--cyan {
+  border-color: #000;
+  background: #2d2f2f;
+}
+
+.recorda-slider--cyan i {
+  width: 16px;
+  background: var(--recorda-cyan);
+}
+
+.recorda-style-grid,
+.recorda-voice-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.recorda-style-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.recorda-style-grid--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.recorda-voice-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.recorda-style-grid button,
+.recorda-voice-grid button {
+  min-height: 52px;
+  border: 4px solid #334155;
+  background: #f1f5f9;
+  color: #2d2f2f;
+  font: 7px/1.5 var(--recorda-font);
+  transition:
+    transform 120ms steps(2, end),
+    box-shadow 120ms steps(2, end),
+    background 120ms steps(2, end);
+}
+
+.recorda-voice-grid button {
+  min-height: 74px;
+  background: #0f172a;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.recorda-style-grid .is-selected,
+.recorda-voice-grid .is-selected {
+  border-color: var(--recorda-cyan);
+  background: #fff7cc;
+  color: var(--recorda-red);
+  box-shadow: inset 0 0 8px rgba(0, 242, 255, 0.3);
+  transform: translate(2px, 2px);
+}
+
+.recorda-style-grid button:active,
+.recorda-voice-grid button:active,
+.recorda-effects-panel footer button:active,
+.recorda-preview-audio:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.recorda-preview-audio {
+  min-height: 40px;
+  border: 4px solid #020617;
+  background: #334155;
+  color: #fff;
+  box-shadow: 4px 4px 0 #000;
+  font: 8px/1.5 var(--recorda-font);
+}
+
+.recorda-voice-status {
+  display: block;
+  min-height: 32px;
+  padding: 8px;
+  border: 3px solid var(--recorda-ink);
+  background: #e0f2fe;
+  color: #020617;
+  font: 7px/1.5 var(--recorda-font);
+}
+
+.recorda-pixel-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.recorda-pixel-controls[hidden] {
+  display: none;
+}
+
+.recorda-camera-look-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.recorda-camera-look-controls[hidden] {
+  display: none;
+}
+
+.recorda-mirror-toggle {
+  min-height: 42px;
+  border: 4px solid var(--recorda-ink);
+  background: #f8fafc;
+  color: #020617;
+  box-shadow: 4px 4px 0 #000;
+  font: 8px/1.5 var(--recorda-font);
+}
+
+.recorda-mirror-toggle[data-mirrored="true"] {
+  background: var(--recorda-blue);
+}
+
+.recorda-effects-panel footer {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  gap: 8px;
+  padding: 16px 12px 12px;
+  border-top: 4px solid var(--recorda-ink);
+  background: #f8fafc;
+}
+
+.recorda-effects-panel footer button {
+  min-height: 36px;
+  border: 4px solid var(--recorda-ink);
+  background: #fff;
+  color: var(--recorda-ink);
+  box-shadow: 4px 4px 0 #000;
+  font: 9px/1.5 var(--recorda-font);
+}
+
+.recorda-effects-panel footer .recorda-apply-button {
+  background: var(--recorda-blue);
+}
+
+@keyframes recorda-pixel-pulse {
+  0% {
+    filter: none;
+    transform: translate(0, 0);
+  }
+  50% {
+    filter: saturate(1.4);
+    transform: translate(2px, 2px);
+  }
+  100% {
+    filter: none;
+    transform: translate(0, 0);
+  }
+}
+
+.recorda-bottom-status {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 550px;
+  max-width: calc(100vw - 48px);
+  padding: 12px 28px;
+  border: 4px solid var(--recorda-ink);
+  background: rgba(255, 255, 255, 0.68);
+  box-shadow: 4px 4px 0 #000;
+  transform: translateX(-50%);
+  backdrop-filter: blur(2px);
+}
+
+.recorda-bottom-status span {
   display: inline-flex;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: rgba(242, 154, 178, 0.18);
-  color: #a5536a;
+  align-items: center;
+  gap: 8px;
+  color: #1e293b;
+  font: 10px/1.5 var(--recorda-font);
+  white-space: nowrap;
+}
+
+.recorda-bottom-status i {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--recorda-ink);
+  background: var(--recorda-green);
+}
+
+.recorda-error-toast {
+  position: fixed;
+  right: 96px;
+  bottom: 76px;
+  display: grid;
+  gap: 10px;
+  width: min(420px, calc(100vw - 132px));
+  padding: 16px;
+  border: 4px solid var(--recorda-ink);
+  background: #fff7ed;
+  color: var(--recorda-ink);
+  box-shadow: 4px 4px 0 #000;
+  font: 10px/1.6 var(--recorda-font);
+}
+
+.recorda-error-toast[hidden] {
+  display: none;
+}
+
+.recorda-error-toast strong {
+  color: var(--recorda-red);
+}
+
+#recorda-overlay-root[data-status="paused"] .recorda-rec-dot,
+#recorda-overlay-root[data-status="idle"] .recorda-rec-dot {
+  opacity: 0.3;
 }
 
 #recorda-annotation-layer {
@@ -83,55 +908,88 @@
   right: 24px;
   z-index: 2147483645;
   display: none;
-  width: min(320px, 32vw);
+  width: min(340px, 34vw);
   max-height: 62vh;
   overflow: auto;
-  border-radius: 22px;
-  border: 1.5px solid rgba(60, 52, 49, 0.12);
-  background: rgba(255, 252, 246, 0.9);
-  box-shadow: 0 20px 60px rgba(179, 156, 134, 0.22);
+  border: 4px solid var(--recorda-ink);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 4px 4px 0 #000;
   padding: 16px;
-  color: #3f3431;
+  color: #1e293b;
   white-space: pre-wrap;
+  font-family: "Courier New", monospace;
   line-height: 1.7;
 }
 
 #recorda-camera-root {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  left: 32px;
+  bottom: 48px;
   z-index: 2147483644;
   display: none;
-  width: 180px;
+  width: 160px;
   aspect-ratio: 1;
-  border-radius: 999px;
-  overflow: hidden;
-  border: 4px solid rgba(255, 255, 255, 0.92);
-  box-shadow: 0 18px 40px rgba(116, 93, 72, 0.24);
-  background: linear-gradient(135deg, #fff1d7 0%, #ffdce3 50%, #d9f0ff 100%);
+  overflow: visible;
+  border: 4px solid var(--recorda-ink);
+  border-radius: 0;
+  background: #000;
+  box-shadow: 4px 4px 0 #000;
   cursor: move;
+  --recorda-effect-intensity: 0.62;
+  --recorda-pixel-grain: 10px;
+  --recorda-pixel-opacity: 0;
+  --recorda-pixel-scale: 1;
+  --recorda-camera-mirror: -1;
+}
+
+#recorda-camera-root::before {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 4;
+  padding: 3px 5px;
+  border: 1px solid var(--recorda-ink);
+  content: "LIVE";
+  background: #dc2626;
+  color: #fff;
+  font: 8px/1.5 var(--recorda-font);
 }
 
 #recorda-camera-root::after {
-  content: "Speaker";
   position: absolute;
-  left: 50%;
-  bottom: 8px;
-  transform: translateX(-50%);
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(42, 37, 35, 0.62);
-  color: white;
-  font: 600 11px/1 "SF Pro Display", "PingFang SC", sans-serif;
-  letter-spacing: 0.04em;
+  left: 0;
+  bottom: -36px;
+  z-index: 5;
+  padding: 8px 12px;
+  border: 4px solid var(--recorda-ink);
+  content: "PRO_AVATAR_01";
+  background: #0f172a;
+  color: #fff;
+  font: 8px/1.5 var(--recorda-font);
+  white-space: nowrap;
 }
 
 .recorda-camera__bg {
   position: absolute;
-  inset: 0;
+  inset: 4px;
+  z-index: 0;
+  opacity: 0.18;
 }
 
-.recorda-camera__bg[data-theme="soft-cream"] {
+.recorda-camera__bg[data-theme="none"] {
+  opacity: 0;
+  background: transparent;
+}
+
+.recorda-camera__bg[data-theme="clean"] {
+  background:
+    radial-gradient(circle at 24% 24%, rgba(213, 245, 255, 0.72), transparent 20%),
+    radial-gradient(circle at 76% 74%, rgba(255, 244, 184, 0.72), transparent 22%),
+    linear-gradient(180deg, #f8fafc 0%, #eef8ff 100%);
+}
+
+.recorda-camera__bg[data-theme="cream"] {
+  opacity: 0.28;
   background:
     radial-gradient(circle at 28% 26%, rgba(255, 220, 228, 0.85), transparent 16%),
     radial-gradient(circle at 72% 38%, rgba(201, 234, 255, 0.82), transparent 18%),
@@ -139,87 +997,117 @@
     linear-gradient(180deg, #fff9ef 0%, #f8efdf 100%);
 }
 
-.recorda-camera__bg[data-theme="sky-pastel"] {
-  background: linear-gradient(180deg, #d8efff 0%, #fff1f6 100%);
+.recorda-camera__bg[data-theme="noir"] {
+  opacity: 0.32;
+  background:
+    repeating-linear-gradient(0deg, rgba(2, 6, 23, 0.16) 0 1px, transparent 1px 5px),
+    radial-gradient(circle at 50% 48%, transparent 0 44%, rgba(2, 6, 23, 0.28) 70%),
+    linear-gradient(135deg, #eef2f7 0%, #9ca3af 100%);
 }
 
-.recorda-camera__bg[data-theme="cyber-grid"] {
-  background:
-    linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px),
-    linear-gradient(135deg, #8fd2ff 0%, #e2b7ff 100%);
-  background-size: 20px 20px, 20px 20px, cover;
-}
-
-.recorda-camera__bg[data-theme="line-art"] {
-  background:
-    repeating-linear-gradient(135deg, rgba(60, 52, 49, 0.08) 0 2px, transparent 2px 14px),
-    linear-gradient(180deg, #fffdf7 0%, #f6efe3 100%);
+.recorda-camera__video,
+.recorda-camera__canvas {
+  position: absolute;
+  inset: 4px;
+  z-index: 2;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: cover;
+  border-radius: 0;
+  background: rgba(255,255,255,0.2);
+  filter: saturate(1) contrast(1);
+  mix-blend-mode: normal;
 }
 
 .recorda-camera__video {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.recorda-camera__canvas {
+  background: rgba(255,255,255,0.08);
+  image-rendering: auto;
+}
+
+#recorda-camera-root[data-face-style="anime"] .recorda-camera__canvas {
+  mix-blend-mode: normal;
+}
+
+#recorda-camera-root[data-face-style="beauty"] .recorda-camera__canvas {
+  mix-blend-mode: normal;
+}
+
+#recorda-camera-root[data-face-style="pixel"] .recorda-camera__canvas {
+  image-rendering: pixelated;
+  mix-blend-mode: normal;
+  transform-origin: center;
+  transform: scale(var(--recorda-pixel-scale));
+}
+
+#recorda-camera-root[data-face-style="pixel"]::after {
+  content: "PIXEL_AVATAR";
+}
+
+#recorda-camera-root[data-face-style="anime"]::after {
+  content: "ANIME_TOON";
+}
+
+#recorda-camera-root[data-face-style="beauty"]::after {
+  content: "BEAUTY";
+}
+
+#recorda-camera-root[data-face-style="none"]::after {
+  content: "CAMERA";
+}
+
+#recorda-camera-root[data-face-style="pixel"] .recorda-camera__accessory::after {
   position: absolute;
-  inset: 12px;
-  width: calc(100% - 24px);
-  height: calc(100% - 24px);
-  object-fit: cover;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.2);
-  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.46);
+  inset: 4px;
+  z-index: 5;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(rgba(2, 6, 23, calc(var(--recorda-pixel-opacity) * 0.12)) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(2, 6, 23, calc(var(--recorda-pixel-opacity) * 0.12)) 1px, transparent 1px);
+  background-size: var(--recorda-pixel-grain) var(--recorda-pixel-grain);
+}
+
+.recorda-camera__resize {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 4px solid var(--recorda-ink);
+  background: var(--recorda-cyan);
+  color: var(--recorda-ink);
+  box-shadow: 3px 3px 0 #000;
+  cursor: nwse-resize;
+  font: 12px/1 var(--recorda-font);
 }
 
 .recorda-camera__accessory {
   position: absolute;
   inset: 0;
+  z-index: 4;
   pointer-events: none;
 }
 
-.recorda-camera__accessory[data-accessory="glasses"]::before,
-.recorda-camera__accessory[data-accessory="glasses"]::after {
-  content: "";
-  position: absolute;
-  top: 38%;
-  width: 26%;
-  height: 18%;
-  border: 4px solid rgba(42, 37, 35, 0.78);
-  border-radius: 999px;
-}
+@media (max-width: 860px) {
+  .recorda-effects-panel {
+    right: 84px;
+    width: 252px;
+  }
 
-.recorda-camera__accessory[data-accessory="glasses"]::before {
-  left: 18%;
-}
+  .recorda-bottom-status {
+    gap: 12px;
+    padding: 10px 14px;
+  }
 
-.recorda-camera__accessory[data-accessory="glasses"]::after {
-  right: 18%;
-}
-
-.recorda-camera__accessory[data-accessory="star"]::before {
-  content: "★";
-  position: absolute;
-  top: 16%;
-  right: 18%;
-  color: #ffd56f;
-  font-size: 28px;
-  text-shadow: 0 2px 10px rgba(255, 213, 111, 0.45);
-}
-
-.recorda-camera__accessory[data-accessory="headset"]::before {
-  content: "";
-  position: absolute;
-  inset: 16% 18%;
-  border-top: 6px solid rgba(42, 37, 35, 0.72);
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-radius: 999px 999px 0 0;
-}
-
-.recorda-camera__accessory[data-accessory="headset"]::after {
-  content: "";
-  position: absolute;
-  left: 48%;
-  top: 52%;
-  width: 8%;
-  height: 18%;
-  background: rgba(42, 37, 35, 0.72);
-  border-radius: 999px;
+  .recorda-bottom-status span {
+    font-size: 8px;
+  }
 }

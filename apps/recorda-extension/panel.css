@@ -87,6 +87,28 @@ h1 {
   gap: 12px;
 }
 
+.diagnostics {
+  display: grid;
+  gap: 8px;
+}
+
+.diagnostics small,
+.diagnostics pre {
+  margin: 0;
+  overflow: auto;
+  color: rgba(60, 52, 49, 0.72);
+  font: 12px/1.55 "SF Mono", "Courier New", monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.diagnostics pre {
+  max-height: 150px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 12px;
+}
+
 button {
   width: 100%;
   border: 1px solid rgba(60, 52, 49, 0.12);

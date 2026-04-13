@@ -2,16 +2,18 @@
   "manifest_version": 3,
   "name": "Recorda",
   "description": "Recorda Chrome extension for tab and desktop recording.",
-  "version": "0.1.0",
+  "version": "0.1.17",
   "minimum_chrome_version": "116",
   "permissions": [
     "storage",
+    "activeTab",
     "tabs",
     "tabCapture",
     "desktopCapture",
     "downloads",
     "offscreen",
-    "alarms"
+    "alarms",
+    "scripting"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -21,8 +23,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Recorda",
-    "default_popup": "popup.html"
+    "default_title": "Recorda"
   },
   "content_scripts": [
     {
@@ -34,7 +35,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["panel.html", "panel.css", "panel.js"],
+      "resources": ["panel.html", "panel.css", "panel.js", "content.css"],
       "matches": ["<all_urls>"]
     }
   ]

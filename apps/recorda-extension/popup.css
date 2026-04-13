@@ -548,3 +548,183 @@ textarea {
     min-width: 0;
   }
 }
+
+/* Figma PIXEL_REC direction overrides */
+:root {
+  --pixel-ink: #020617;
+  --pixel-panel: #0f172a;
+  --pixel-paper: #f8fafc;
+  --pixel-blue: #a3d9f8;
+  --pixel-cyan: #00f2ff;
+  --pixel-red: #ac2b00;
+  --pixel-muted: #94a3b8;
+  --pixel-font: "Courier New", monospace;
+  background: #0b0f14;
+  color: var(--pixel-ink);
+}
+
+body {
+  min-width: 420px;
+  max-width: 460px;
+  background:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+    #0b0f14;
+  background-size: 16px 16px;
+}
+
+.popup-shell {
+  padding: 14px;
+  gap: 12px;
+}
+
+.hero,
+.auth-card,
+.workspace-header,
+.dashboard-card,
+.status,
+.account-card,
+.dashboard-tile,
+.system-chip {
+  border: 4px solid var(--pixel-ink);
+  border-radius: 0;
+  background: var(--pixel-paper);
+  box-shadow: 4px 4px 0 #000;
+}
+
+.hero,
+.auth-card,
+.workspace-header,
+.dashboard-card,
+.status {
+  padding: 14px;
+}
+
+.hero--signed-out::after {
+  display: none;
+}
+
+.eyebrow,
+.status-label,
+.tile-label {
+  color: var(--pixel-red);
+  font-family: var(--pixel-font);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  font-family: var(--pixel-font);
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.copy,
+.helper-copy,
+.auth-footnote,
+.capture-card__copy,
+.status small,
+.log-line {
+  font-family: var(--pixel-font);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.hero-badge,
+.preview-pill,
+.ghost-button,
+.auth-button,
+.primary,
+.danger-button,
+.toolbar-actions button,
+.recording-actions button,
+.primary-actions button,
+.tool-button,
+.capture-card,
+select,
+input[type="email"],
+textarea {
+  border: 4px solid var(--pixel-ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #000;
+  font-family: var(--pixel-font);
+}
+
+.auth-button--google,
+.primary,
+.capture-card.active,
+.tool-button.active {
+  background: var(--pixel-blue);
+  color: var(--pixel-ink);
+}
+
+.danger-button {
+  background: var(--pixel-red);
+  color: #fff;
+}
+
+.auth-button__logo,
+.account-card__avatar,
+.preview-pill--active {
+  border-radius: 0;
+  background: var(--pixel-ink);
+}
+
+.preview-window,
+.preview-window__top,
+.preview-card,
+.preview-card--hero {
+  border-radius: 0;
+}
+
+.preview-card,
+.preview-card--hero {
+  background: linear-gradient(135deg, rgba(0, 242, 255, 0.28), rgba(163, 217, 248, 0.86));
+}
+
+.capture-card {
+  min-height: 92px;
+}
+
+.capture-card__title,
+.section-heading strong,
+.dashboard-tile strong,
+.account-card__meta strong,
+.status strong,
+.field span,
+.toggle span {
+  font-family: var(--pixel-font);
+  font-size: 11px;
+}
+
+.workspace-grid {
+  grid-template-columns: 1fr;
+}
+
+.dashboard-grid,
+.preset-grid,
+.capture-cards,
+.toolbar-actions,
+.recording-actions,
+.primary-actions,
+.tool-grid,
+.system-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.module-grid {
+  gap: 10px;
+}
+
+.toggle {
+  border: 2px solid var(--pixel-ink);
+  border-radius: 0;
+  background: #fff;
+}
+
+.log-line {
+  border: 2px solid var(--pixel-ink);
+  border-radius: 0;
+  background: #fff;
+}

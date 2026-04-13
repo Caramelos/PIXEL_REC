@@ -1,6 +1,6 @@
 const OFFSCREEN_DOCUMENT_PATH = "offscreen.html";
-const PANEL_PATH = "panel.html";
 const STORAGE_KEY = "recordingState";
+const FALLBACK_RECORDING_URL = "https://www.google.com/?recorda=overlay";
 let countdownToken = 0;
 
 const recordingState = {
@@ -12,16 +12,17 @@ const recordingState = {
   panelWindowId: null,
   activeTabId: null,
   includeAudio: true,
-  includeMic: true,
+  includeMic: false,
   overlayVisible: true,
   annotationEnabled: false,
   annotationTool: "pen",
   lastError: null,
   lastDownload: null,
+  activeTabUrl: "",
   countdownSeconds: 3,
   logs: [],
   face: {
-    style: "pixar-lite",
+    style: "none",
     intensity: 62,
     position: "right",
     blend: 0.7
@@ -45,8 +46,8 @@ const recordingState = {
   camera: {
     enabled: false,
     size: 0.32,
-    position: "right-bottom",
-    animeBackground: "soft-cream",
+    position: "left-bottom",
+    animeBackground: "none",
     accessory: "none",
     shape: "circle",
     mirrored: true
@@ -60,9 +61,20 @@ const recordingState = {
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.storage.local.set({ [STORAGE_KEY]: recordingState });
+  void clearActionStatus();
+});
+
+chrome.runtime.onStartup.addListener(() => {
+  void clearActionStatus();
 });
 
 const stateReady = hydrateState();
+
+chrome.action.onClicked.addListener((tab) => {
+  void handleActionClick(tab).catch(async (error) => {
+    await reportActionFailure(tab, error);
+  });
+});
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   void handleMessage(message, sender)
@@ -83,6 +95,8 @@ async function handleMessage(message, sender) {
   switch (message?.type) {
     case "POPUP_START_RECORDING":
       return startRecordingFlow(message.payload);
+    case "START_TAB_RECORDING":
+      return startTabRecordingFromPage(message.payload, sender.tab);
     case "POPUP_STOP_RECORDING":
       await stopRecordingFlow();
       return {};
@@ -93,7 +107,6 @@ async function handleMessage(message, sender) {
       await resumeRecordingFlow();
       return {};
     case "OPEN_CONTROL_PANEL":
-      await ensurePanelWindow();
       return {};
     case "GET_RECORDING_STATE":
       return { state: recordingState };
@@ -101,6 +114,11 @@ async function handleMessage(message, sender) {
       return { logs: recordingState.logs };
     case "AUTH_SIGN_IN":
       updateRecordingState({
+        includeMic: false,
+        camera: {
+          ...recordingState.camera,
+          enabled: false
+        },
         auth: {
           status: "signed-in",
           provider: message.provider ?? "email",
@@ -174,7 +192,8 @@ async function handleMessage(message, sender) {
         lastError: message.error ?? "Recording failed."
       });
       pushLog(`录制失败：${message.error ?? "未知错误"}`);
-      await notifyTabOverlay(false);
+      await notifyTabOverlay(true);
+      await notifyRecordingError(recordingState.lastError);
       await notifyAnnotationState(false);
       await notifyPromptState(false);
       await notifyCameraState(false);
@@ -267,7 +286,7 @@ async function handleMessage(message, sender) {
   }
 }
 
-async function startRecordingFlow({ mode, includeAudio = true, includeMic = true, countdown = 3 }) {
+async function startRecordingFlow({ mode, includeAudio = true, includeMic = false, countdown = 3, targetTabId = null }) {
   if (
     recordingState.status === "recording" ||
     recordingState.status === "preparing" ||
@@ -276,10 +295,9 @@ async function startRecordingFlow({ mode, includeAudio = true, includeMic = true
     throw new Error("Recording is already in progress.");
   }
 
-  const [activeTab] = await chrome.tabs.query({
-    active: true,
-    currentWindow: true
-  });
+  const activeTab = targetTabId
+    ? await chrome.tabs.get(targetTabId).catch(() => null)
+    : await getActiveTab();
 
   if (!activeTab?.id) {
     throw new Error("No active tab found.");
@@ -289,8 +307,8 @@ async function startRecordingFlow({ mode, includeAudio = true, includeMic = true
   countdownToken += 1;
   const currentToken = countdownToken;
 
+  await ensureContentScript(activeTab);
   await ensureOffscreenDocument();
-  await ensurePanelWindow();
 
   let streamConfig;
 
@@ -365,6 +383,228 @@ async function startRecordingFlow({ mode, includeAudio = true, includeMic = true
   await notifyCameraState();
   await broadcastState();
   return { state: recordingState };
+}
+
+async function handleActionClick(tab) {
+  await stateReady;
+
+  if (recordingState.status === "recording" || recordingState.status === "paused" || recordingState.status === "countdown") {
+    await stopRecordingFlow();
+    await updateActionBadge("", "#020617");
+    return;
+  }
+
+  let activeTab = await resolveActionTab(tab);
+  pushLog(`点击插件：tab=${activeTab?.id ?? "none"} url=${activeTab?.url ?? "none"}`);
+
+  if (!activeTab?.id || !isScriptableUrl(activeTab.url)) {
+    activeTab = await openFallbackRecordingPage(activeTab);
+  }
+
+  updateRecordingState({
+    activeTabId: activeTab.id,
+    activeTabUrl: activeTab.url ?? "",
+    includeMic: false,
+    overlayVisible: true,
+    camera: {
+      ...recordingState.camera,
+      enabled: false,
+      position: "left-bottom"
+    }
+  });
+  const injected = await ensureContentScript(activeTab);
+  if (!injected) {
+    updateRecordingState({
+      status: "error",
+      lastError: `页面注入失败：${activeTab.url ?? "unknown url"}`
+    });
+    pushLog(recordingState.lastError);
+    await broadcastState();
+    await updateActionBadge("INJ", "#ac2b00", recordingState.lastError);
+    return;
+  }
+
+  await notifyRecordingSetup();
+  await clearActionStatus();
+}
+
+async function openFallbackRecordingPage(activeTab) {
+  pushLog("当前页面不允许注入 overlay，正在打开 Google 录制画布。");
+  await updateActionBadge("OPEN", "#2563eb", "Recorda is opening a recordable Google page.");
+
+  const fallbackTab = activeTab?.id
+    ? await chrome.tabs.update(activeTab.id, { url: FALLBACK_RECORDING_URL, active: true })
+    : await chrome.tabs.create({ url: FALLBACK_RECORDING_URL, active: true });
+
+  const completedTab = await waitForTabComplete(fallbackTab.id, 5000);
+
+  if (!completedTab?.id || !isScriptableUrl(completedTab.url)) {
+    throw new Error("无法打开可注入的录制页面。请手动打开 https://www.google.com/ 后再点击 Recorda。");
+  }
+
+  return completedTab;
+}
+
+async function startTabRecordingFromPage(payload = {}, tab) {
+  const activeTab = await resolveActionTab(tab);
+  if (!activeTab?.id || !isScriptableUrl(activeTab.url)) {
+    throw new Error("请在普通网页里开始 Recorda 录制。");
+  }
+
+  updateRecordingState({
+    activeTabId: activeTab.id,
+    activeTabUrl: activeTab.url ?? "",
+    overlayVisible: true,
+    camera: {
+      ...recordingState.camera,
+      enabled: Boolean(payload.includeCamera),
+      position: "left-bottom"
+    }
+  });
+  await notifyTabOverlay(true);
+  await notifyCameraState(Boolean(payload.includeCamera));
+  await updateActionBadge("REC", "#ac2b00", "Recorda is recording this tab. Click again to stop.");
+
+  return startRecordingFlow({
+    mode: payload.mode === "desktop" ? "desktop" : "tab",
+    countdown: 0,
+    includeAudio: true,
+    includeMic: payload.includeMic === true,
+    targetTabId: activeTab.id
+  });
+}
+
+async function reportActionFailure(tab, error) {
+  const message = error instanceof Error ? error.message : "Action click failed.";
+  const activeTab = await resolveActionTab(tab);
+
+  updateRecordingState({
+    status: "error",
+    activeTabUrl: activeTab?.url ?? recordingState.activeTabUrl,
+    lastError: message
+  });
+  pushLog(`点击插件启动失败：${message}`);
+
+  if (activeTab?.id && isScriptableUrl(activeTab.url)) {
+    recordingState.activeTabId = activeTab.id;
+    await ensureContentScript(activeTab);
+    await notifyTabOverlay(true);
+    await notifyRecordingError(message);
+  }
+
+  await broadcastState();
+  await updateActionBadge("ERR", "#ac2b00", `Recorda start failed: ${message}`);
+}
+
+async function getActiveTab() {
+  const [lastFocusedTab] = await chrome.tabs.query({
+    active: true,
+    lastFocusedWindow: true
+  });
+
+  if (lastFocusedTab) {
+    return lastFocusedTab;
+  }
+
+  const [currentWindowTab] = await chrome.tabs.query({
+    active: true,
+    currentWindow: true
+  });
+  return currentWindowTab ?? null;
+}
+
+async function resolveActionTab(actionTab) {
+  const queriedTab = await getActiveTab();
+
+  if (queriedTab?.id && isScriptableUrl(queriedTab.url)) {
+    return queriedTab;
+  }
+
+  if (actionTab?.id && isScriptableUrl(actionTab.url)) {
+    return actionTab;
+  }
+
+  return queriedTab ?? actionTab ?? null;
+}
+
+async function waitForTabComplete(tabId, timeoutMs = 5000) {
+  if (!tabId) {
+    return null;
+  }
+
+  const currentTab = await chrome.tabs.get(tabId).catch(() => null);
+  if (currentTab?.status === "complete") {
+    return currentTab;
+  }
+
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = async () => {
+      if (done) {
+        return;
+      }
+      done = true;
+      chrome.tabs.onUpdated.removeListener(listener);
+      clearTimeout(timer);
+      resolve(await chrome.tabs.get(tabId).catch(() => currentTab));
+    };
+    const listener = (updatedTabId, changeInfo) => {
+      if (updatedTabId === tabId && changeInfo.status === "complete") {
+        void finish();
+      }
+    };
+    const timer = setTimeout(() => {
+      void finish();
+    }, timeoutMs);
+    chrome.tabs.onUpdated.addListener(listener);
+  });
+}
+
+async function ensureContentScript(tab) {
+  if (!tab?.id || !isScriptableUrl(tab.url)) {
+    return false;
+  }
+
+  let hasContentScript = false;
+  try {
+    await chrome.tabs.sendMessage(tab.id, { type: "PING_CONTENT_SCRIPT" });
+    hasContentScript = true;
+  } catch {
+    hasContentScript = false;
+  }
+
+  try {
+    await chrome.scripting.insertCSS({
+      target: { tabId: tab.id },
+      files: ["content.css"]
+    });
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ["content.js"]
+    });
+    return true;
+  } catch (error) {
+    if (hasContentScript) {
+      pushLog(`页面 overlay 使用已注入脚本：${error instanceof Error ? error.message : "未知错误"}`);
+      return true;
+    }
+    pushLog(`页面 overlay 注入失败：${error instanceof Error ? error.message : "未知错误"}`);
+    return false;
+  }
+}
+
+function isScriptableUrl(url = "") {
+  return /^https?:\/\//.test(url) || /^file:\/\//.test(url);
+}
+
+async function updateActionBadge(text, color, title = "Recorda") {
+  await chrome.action.setBadgeText({ text });
+  await chrome.action.setBadgeBackgroundColor({ color });
+  await chrome.action.setTitle({ title });
+}
+
+async function clearActionStatus() {
+  await updateActionBadge("", "#020617", "Recorda");
 }
 
 async function ensureActiveTab() {
@@ -505,28 +745,6 @@ async function ensureOffscreenDocument() {
   });
 }
 
-async function ensurePanelWindow() {
-  if (recordingState.panelWindowId) {
-    try {
-      await chrome.windows.get(recordingState.panelWindowId);
-      return;
-    } catch {
-      updateRecordingState({ panelWindowId: null });
-    }
-  }
-
-  const panelUrl = chrome.runtime.getURL(PANEL_PATH);
-  const panelWindow = await chrome.windows.create({
-    url: panelUrl,
-    type: "popup",
-    width: 420,
-    height: 320,
-    focused: false
-  });
-
-  updateRecordingState({ panelWindowId: panelWindow.id ?? null });
-}
-
 async function notifyTabOverlay(visible) {
   if (!recordingState.activeTabId) {
     return;
@@ -537,6 +755,21 @@ async function notifyTabOverlay(visible) {
         type: "SET_RECORDING_OVERLAY",
         visible,
         state: recordingState
+    });
+  } catch {
+    return;
+  }
+}
+
+async function notifyRecordingSetup() {
+  if (!recordingState.activeTabId) {
+    return;
+  }
+
+  try {
+    await chrome.tabs.sendMessage(recordingState.activeTabId, {
+      type: "OPEN_RECORDING_SETUP",
+      state: recordingState
     });
   } catch {
     return;
@@ -640,6 +873,21 @@ async function notifyCameraState(forceEnabled) {
   }
 }
 
+async function notifyRecordingError(message) {
+  if (!recordingState.activeTabId) {
+    return;
+  }
+
+  try {
+    await chrome.tabs.sendMessage(recordingState.activeTabId, {
+      type: "SET_RECORDING_ERROR",
+      message
+    });
+  } catch {
+    return;
+  }
+}
+
 async function broadcastState() {
   await chrome.storage.local.set({ [STORAGE_KEY]: recordingState });
   await safeRuntimeMessage({
@@ -734,5 +982,20 @@ async function safeRuntimeMessage(payload) {
 chrome.windows.onRemoved.addListener((windowId) => {
   if (windowId === recordingState.panelWindowId) {
     updateRecordingState({ panelWindowId: null });
+  }
+});
+
+chrome.tabs.onActivated.addListener(({ tabId }) => {
+  void chrome.tabs.get(tabId).then((tab) => {
+    if (isScriptableUrl(tab.url) && recordingState.status !== "recording") {
+      return clearActionStatus();
+    }
+    return null;
+  }).catch(() => null);
+});
+
+chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
+  if (changeInfo.status === "complete" && isScriptableUrl(tab.url) && recordingState.status !== "recording") {
+    void clearActionStatus();
   }
 });

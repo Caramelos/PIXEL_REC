@@ -10,6 +10,8 @@ const annotationToggle = document.getElementById("annotation-toggle");
 const annotationClear = document.getElementById("annotation-clear");
 const panelTimer = document.getElementById("panel-timer");
 const panelAnnotation = document.getElementById("panel-annotation");
+const panelActiveTab = document.getElementById("panel-active-tab");
+const panelLogs = document.getElementById("panel-logs");
 
 let overlayVisible = true;
 let currentState = { status: "idle", startedAt: null, annotationEnabled: false };
@@ -72,6 +74,10 @@ function renderState(state) {
   currentState = nextState;
   panelStatus.textContent = nextState.status ?? "idle";
   panelAnnotation.textContent = nextState.annotationEnabled ? "标注开启" : "标注关闭";
+  panelActiveTab.textContent = nextState.activeTabUrl || "unknown";
+  panelLogs.textContent = Array.isArray(nextState.logs) && nextState.logs.length
+    ? nextState.logs.join("\n")
+    : "暂无日志";
   annotationToggle.textContent = nextState.annotationEnabled ? "关闭标注" : "开启标注";
   undoAnnotation.disabled = !nextState.annotationEnabled;
   pauseButton.disabled = nextState.status !== "recording";
